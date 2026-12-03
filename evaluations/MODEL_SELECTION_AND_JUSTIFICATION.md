@@ -1,5 +1,5 @@
 # Model Selection & Justification: Allocation Risk Engine
-**Role & Deliverable:** Person 1 — Model Comparison & The Winning Model Decision  
+**Role & Deliverable:** John — Model Comparison & The Winning Model Decision  
 **Project:** Predicting Organ Transplant Waitlist Adverse Outcomes & Optimizing Allocation  
 **Cohort Evaluated:** UNOS/OPTN Standard Transplant Analysis and Research (STAR) Kidney Waitlist ($N = 439,887$ total records; $N_{\text{test}} = 87,978$ held-out test cohort, $4.00\%$ adverse event prevalence)
 
@@ -136,10 +136,10 @@ Archived in [subgroup_fairness_audit_results.csv](evaluation_outputs/subgroup_fa
 
 ---
 
-## 6. Implementation Checklist & Person 1 Sign-Off
+## 6. Implementation Checklist & Sign-Off
 
 - [x] **Master Model Comparison Benchmark:** Formatted, executed, and exported to [master_model_comparison_benchmark.csv](evaluation_outputs/master_model_comparison_benchmark.csv).
 - [x] **Subgroup Fairness Audit:** Calculated across 15 demographic slices and exported to [subgroup_fairness_audit_results.csv](evaluation_outputs/subgroup_fairness_audit_results.csv).
-- [x] **Publication Figures:** 3-panel overlaid curve figure and 4-panel subgroup error rate figure rendered at 300 DPI in `outputs/`.
+- [x] **Publication Figures:** 3-panel overlaid curve figure and 4-panel subgroup error rate figure rendered at 300 DPI in [`evaluation_outputs/`](evaluation_outputs/).
 - [x] **Master Notebook:** Pre-rendered, executed, and archived in [model_comparison_fairness_winning_decision.ipynb](model_comparison_fairness_winning_decision.ipynb).
 - [x] **Official Winning Model Selected:** Random Forest Baseline B ($\tau = 0.04$) + Cox Proportional Hazards Model.
