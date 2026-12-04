@@ -1,0 +1,41 @@
+{
+  "winning_architecture": "Random Forest Baseline B",
+  "calibration_method": "isotonic",
+  "split_sizes": {
+    "fit": 211145,
+    "calibration": 70382,
+    "validation": 70382,
+    "test": 87978
+  },
+  "cost_ratio": 10,
+  "selected_test_n": 2856,
+  "test_result": {
+    "n": 2856.0,
+    "fraction": 0.03246266111982541,
+    "tp": 516.0,
+    "fp": 2340.0,
+    "fn": 3001.0,
+    "tn": 82121.0,
+    "cost": 32350.0,
+    "recall": 0.14671595109468297,
+    "precision": 0.18067226890756302
+  },
+  "top_decile": {
+    "decile": 1.0,
+    "n": 8798.0,
+    "events": 978.0,
+    "event_rate": 0.11116162764264606,
+    "lift": 2.7807158591824606,
+    "cumulative_n": 8798.0,
+    "cumulative_events": 978.0,
+    "cumulative_capture": 0.27807790730736426,
+    "random_expected_events": 351.70799518061335,
+    "cumulative_lift": 2.7807158591824606
+  },
+  "source_sha256": {
+    "X_processed.csv": "229046cea50afad306e9ca02617493a767dda5c023e2d613ac7c40cca0f4d349",
+    "y_processed.csv": "ac7d1ef2eb8f73b739a693f31e6256881a0280248aa42f89556c6969ec6aa84a",
+    "dataset_metadata.json": "0c12b94ece345a49376704e988ff6ff4fbfc03b6f6864eeee6edaf695eee7c0c"
+  },
+  "seed": 42
+}
