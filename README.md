@@ -75,6 +75,40 @@ The Random Forest Baseline B documentation reports held-out average precision **
 
 ## Local setup and reproduction guide
 
+### MediMate presentation dashboard
+
+```powershell
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/streamlit_app.py
+python -m unittest discover -s tests -v
+```
+
+The three sidebar pages follow a 2-3 minute presentation flow:
+
+1. **Home (30 seconds):** objective, adverse-outcome target, dataset counts, and model introductions.
+2. **Model Performance (45 seconds):** original Baseline B metric cards, selectable comparison chart, and why the default cutoff missed adverse events.
+3. **Model Explainability (60 seconds):** saved Logistic Regression SHAP importance, Issue #39 ranking, and the separate person_2 review-capacity scenario.
+
+This dashboard displays existing aggregate research results only. Patient forms,
+synthetic prediction demos, and live inference have been removed from navigation.
+No trained model, fitted transformer, scikit-learn, or SHAP installation is needed.
+The earlier inference helper remains in `app/services.py` for reference but is not
+imported or called by the dashboard. No restricted patient-level files are read.
+
+Keep the two Baseline B metadata JSON files in `models/` and the summary JSONs in
+`outputs/issue_39/` and `outputs/person_2/`. SHAP chart values are transcribed from
+saved notebook output, not recomputed. Experiment provenance is shown on screen;
+see [integration notes](app/INTEGRATION.md). All results are research findings,
+not medical advice or an approved clinical decision system.
+
+On Windows, if the long checkout path causes import errors, use a shorter checkout
+and recreate the virtual environment, or use this existing environment workaround:
+
+```powershell
+$env:PYTHONPATH = '\\?\' + (Get-Location).Path + '\.venv\Lib\site-packages'
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+```
+
 These instructions describe the committed notebook workflow. A clean-environment execution of the full workflow has not been verified as part of this documentation update.
 
 1. Clone the repository and enter its root directory:
@@ -93,7 +127,7 @@ These instructions describe the committed notebook workflow. A clean-environment
    jupyter lab
    ```
 
-   The root `requirements.txt` is currently empty; use `models/requirements.txt`. The feature-importance notebook additionally needs `shap`; the upstream preprocessing notebook imports `imbalanced-learn` and Google Colab-specific functionality. Recorded versions may require a compatible Python environment; consult model metadata if package resolution fails.
+   Use `models/requirements.txt` for the model workflow or `app/requirements.txt` for the frontend. The root requirements additionally include notebook tools. The feature-importance notebook needs `shap`; the upstream preprocessing notebook imports `imbalanced-learn` and Google Colab-specific functionality. Recorded versions may require a compatible Python environment; consult model metadata if package resolution fails.
 
 3. Follow [data/README.md](data/README.md) to obtain authorized source data. For the existing classification workflow, ensure the approved processed files `X_processed.csv`, `y_processed.csv`, and `dataset_metadata.json` are available in `processed_output/`. Keep row indices and feature order intact. Do not add restricted raw data or individual predictions to new commits.
 
@@ -111,7 +145,7 @@ These instructions describe the committed notebook workflow. A clean-environment
 
 ### User and interface guide
 
-The current interface is a collection of Jupyter notebooks and fitted scikit-learn models, rather than a deployed application or HTTP API. The model input contract and loading example are in [models/README.md](models/README.md). Saved model metadata defines the exact feature order and positive class. Raw patient records cannot be passed directly to the processed-feature models.
+The project includes Jupyter notebooks, fitted scikit-learn models, and the local MediMate Streamlit demonstration described above. The model input contract and loading example are in [models/README.md](models/README.md). Saved model metadata defines the exact feature order and positive class. Raw patient records cannot be passed directly to the processed-feature models.
 
 A separately approved synthetic sample dataset is not currently documented; public readers can inspect aggregate CSVs, notebook outputs, and figures without reproducing restricted records. The team should add a clearly labeled, non-patient sample for interface testing when approved.
 
