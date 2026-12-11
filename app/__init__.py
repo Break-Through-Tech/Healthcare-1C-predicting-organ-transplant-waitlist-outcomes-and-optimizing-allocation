@@ -1,0 +1,1 @@
+"""MediMate research demonstration."""

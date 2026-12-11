@@ -2,3 +2,5 @@
 shap==0.54.1
 jupyterlab==4.6.6
 lifelines>=0.29.0
+streamlit>=1.50,<2
+plotly>=5.24,<8
