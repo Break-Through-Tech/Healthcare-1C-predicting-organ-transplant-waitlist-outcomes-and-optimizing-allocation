@@ -2,3 +2,5 @@ data/restricted
 
 # Local Python environment
 .venv/
+__pycache__/
+*.pyc

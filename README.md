@@ -78,6 +78,41 @@ Open notebooks from the repository root, choose the environment kernel above, an
 
 - [Data exploration and preprocessing](<notebooks/data exploration_and_preprocessing.ipynb>)
 
+### MediMate presentation dashboard
+
+```powershell
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/streamlit_app.py
+python -m unittest discover -s tests -v
+```
+
+The three sidebar pages follow a 2-3 minute presentation flow:
+
+1. **Home (30 seconds):** objective, adverse-outcome target, dataset counts, and model introductions.
+2. **Model Performance (45 seconds):** original Baseline B metric cards, selectable comparison chart, and why the default cutoff missed adverse events.
+3. **Model Explainability (60 seconds):** saved Logistic Regression SHAP importance, Issue #39 ranking, and the separate person_2 review-capacity scenario.
+
+This dashboard displays existing aggregate research results only. Patient forms,
+synthetic prediction demos, and live inference have been removed from navigation.
+No trained model, fitted transformer, scikit-learn, or SHAP installation is needed.
+The earlier inference helper remains in `app/services.py` for reference but is not
+imported or called by the dashboard. No restricted patient-level files are read.
+
+Keep the two Baseline B metadata JSON files in `models/` and the summary JSONs in
+`outputs/issue_39/` and `outputs/person_2/`. SHAP chart values are transcribed from
+saved notebook output, not recomputed. Experiment provenance is shown on screen;
+see [integration notes](app/INTEGRATION.md). All results are research findings,
+not medical advice or an approved clinical decision system.
+
+On Windows, if the long checkout path causes import errors, use a shorter checkout
+and recreate the virtual environment, or use this existing environment workaround:
+
+```powershell
+$env:PYTHONPATH = '\\?\' + (Get-Location).Path + '\.venv\Lib\site-packages'
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+```
+
+These instructions describe the committed notebook workflow. A clean-environment execution of the full workflow has not been verified as part of this documentation update.
 Run this only if you have authorized raw data and have resolved the input-path note above. It writes processed features, targets, and dataset metadata to `processed_output/`.
 
 ### 2. Train or reuse the baseline models
@@ -91,6 +126,7 @@ Run the four training notebooks if you want to reproduce training:
 
 Training saves model files, metadata, and cross-validation results in `models/`. The repository already contains these artifacts, so you can skip retraining when you only want to run the evaluation and explanation notebooks. Retraining can take a while, especially for the random-forest searches.
 
+   Use `models/requirements.txt` for the model workflow or `app/requirements.txt` for the frontend. The root requirements additionally include notebook tools. The feature-importance notebook needs `shap`; the upstream preprocessing notebook imports `imbalanced-learn` and Google Colab-specific functionality. Recorded versions may require a compatible Python environment; consult model metadata if package resolution fails.
 ### 3. Evaluate and explain the models
 
 After confirming the processed files and model artifacts are available, run the notebooks you need:
@@ -109,6 +145,7 @@ This notebook also requires `processed_output/survival_outcomes.csv`. That file 
 
 ## Optional command-line evaluation
 
+The project includes Jupyter notebooks, fitted scikit-learn models, and the local MediMate Streamlit demonstration described above. The model input contract and loading example are in [models/README.md](models/README.md). Saved model metadata defines the exact feature order and positive class. Raw patient records cannot be passed directly to the processed-feature models.
 Run scripts from the repository root after installing the dependencies and ensuring their required model artifacts are available. For example:
 
 ```shell
