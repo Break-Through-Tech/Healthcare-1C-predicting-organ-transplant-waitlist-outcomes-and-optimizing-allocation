@@ -1,0 +1,11 @@
+{
+  "method": "isotonic",
+  "fn_cost": 10.0,
+  "fp_cost": 1,
+  "validation_n": 2284,
+  "selected_fraction": 0.03245147907135347,
+  "validation_cost": 25892.0,
+  "max_fraction": 1.0,
+  "status": "provisional_research_scenario",
+  "selection": "minimum validation FN_cost*FN + FP; smallest N on ties"
+}
