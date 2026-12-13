@@ -137,7 +137,7 @@ Random Forest B improves average precision by approximately **25.8% relative to 
 
 Source: [Issue #39 results and limitations](outputs/issue_39/README.md). This is a development-fitted model, distinct from the original saved classifier. Sigmoid calibration slightly worsened held-out Brier score and log loss; it did not demonstrate improved probability quality. The cost ratio is hypothetical and the cutoff is exploratory.
 
-![Held-out Random Forest risk-decile lift](outputs/issue_39/decile_lift.png)
+![Held-out Random Forest risk-decile lift](outputs/decile_lift.png)
 
 **Figure 3 — Ranking usefulness.** The highest-risk tenth contains 28.89% of observed events. Enrichment supports further research into review prioritization; it does not show that an intervention prevents those events.
 
