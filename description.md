@@ -6,15 +6,13 @@ Predicting adverse kidney transplant waitlist outcomes and exploring explainable
 
 ## Team members
 
-Complete and confirm this table before final submission. Add one row for every team member; placeholders indicate information that has not been verified.
-
 | Name              | GitHub                                   | Project contributions                                                                                                     |
 | ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Niket Sheth       | [@nsheth49](https://github.com/nsheth49) | Data preprocessing, automated hyperparameter tuning for Logistic Regression model, and Random Forest model explainibility |
-| Adetola Adediran  | [@](https://github.com/)                 | LIST                                                                                                                      |
+| Adetola Adediran  | [@](https://github.com/)                 | Add here                                                                                                                      |
 | Danielle Nyame    | [@dnyame1](https://github.com/dnyame1)   | Logistic regression calibration, threshold evaluation, and decile-lift analysis documented in the existing README         |
-| Mosopefoluwa John | [@](https://github.com/)                 | Model comparison and selection report, as credited in `evaluations/MODEL_SELECTION_AND_JUSTIFICATION.md`.                 |
-| Azhan Talukder    | [@](https://github.com/)                 | Data preprocessing, Feature Selection, and SHAP analysis on Logistic regression                                           |
+| Mosopefoluwa John | [@](https://github.com/)                 | Add here                 |
+| Azhan Talukder    | [@a-z-h-a-n](https://github.com/a-z-h-a-n)                 | Data preprocessing, Feature Selection, and SHAP analysis on Logistic regression                                           |
 
 ## Project highlights
 
