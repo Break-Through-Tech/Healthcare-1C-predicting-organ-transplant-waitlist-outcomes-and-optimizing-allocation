@@ -6,8 +6,6 @@ Predicting adverse kidney transplant waitlist outcomes and exploring explainable
 
 ## Team members
 
-Complete and confirm this table before final submission. Add one row for every team member; placeholders indicate information that has not been verified.
-
 | Name              | GitHub                                   | Project contributions                                                                                                     |
 | ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Niket Sheth       | [@nsheth49](https://github.com/nsheth49) | Data preprocessing, automated hyperparameter tuning for Logistic Regression model, and Random Forest model explainibility |
