@@ -9,7 +9,7 @@ Predicting adverse kidney transplant waitlist outcomes and exploring explainable
 | Name              | GitHub                                   | Project contributions                                                                                                     |
 | ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Niket Sheth       | [@nsheth49](https://github.com/nsheth49) | Data preprocessing, automated hyperparameter tuning for Logistic Regression model, and Random Forest model explainibility |
-| Adetola Adediran  | [@](https://github.com/)                 | Add here                                                                                                                      |
+| Adetola Adediran  | [@](https://github.com/)                 | Data preprocessing, logistic Regression model pipeline, and Random Forest model pipeline                                                                                                                       |
 | Danielle Nyame    | [@dnyame1](https://github.com/dnyame1)   | Logistic regression calibration, threshold evaluation, and decile-lift analysis documented in the existing README         |
 | Mosopefoluwa John | [@](https://github.com/)                 | Add here                 |
 | Azhan Talukder    | [@a-z-h-a-n](https://github.com/a-z-h-a-n)                 | Data preprocessing, Feature Selection, and SHAP analysis on Logistic regression                                           |
